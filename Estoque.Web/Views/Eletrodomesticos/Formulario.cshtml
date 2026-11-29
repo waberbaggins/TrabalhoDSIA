@@ -1,0 +1,36 @@
+@model EletrodomesticoForm
+@{
+    var acao = ViewContext.RouteData.Values["action"]?.ToString();
+    ViewData["Title"] = acao == "Editar" ? "Editar eletrodoméstico" : "Novo eletrodoméstico";
+    SelectList categorias = ViewBag.Categorias;
+}
+<h1>@ViewData["Title"]</h1>
+@if (!categorias.Any())
+{
+    <p>Cadastre uma categoria antes de adicionar um eletrodoméstico.</p>
+    <a class="button" asp-controller="Categorias" asp-action="Criar">Cadastrar categoria</a>
+}
+else
+{
+    <form asp-action="@acao" asp-route-id="@ViewContext.RouteData.Values["id"]" method="post">
+        <div asp-validation-summary="ModelOnly" class="error" role="alert"></div>
+        <label asp-for="Modelo"></label>
+        <input asp-for="Modelo" required />
+        <span asp-validation-for="Modelo" class="error"></span>
+        <label asp-for="CategoriaId"></label>
+        <select asp-for="CategoriaId" asp-items="categorias" required>
+            <option value="">Selecione uma categoria</option>
+        </select>
+        <span asp-validation-for="CategoriaId" class="error"></span>
+        <label asp-for="Preco"></label>
+        <input asp-for="Preco" type="number" step="0.01" required />
+        <span asp-validation-for="Preco" class="error"></span>
+        <label asp-for="QuantidadeEmEstoque"></label>
+        <input asp-for="QuantidadeEmEstoque" type="number" step="1" required />
+        <span asp-validation-for="QuantidadeEmEstoque" class="error"></span>
+        <div class="actions">
+            <button type="submit">Salvar</button>
+            <a asp-action="Index">Cancelar</a>
+        </div>
+    </form>
+}

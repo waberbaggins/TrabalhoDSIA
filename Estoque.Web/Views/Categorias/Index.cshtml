@@ -1,0 +1,38 @@
+@model List<Categoria>
+@{
+    ViewData["Title"] = "Categorias";
+}
+<div class="heading">
+    <h1>Categorias</h1>
+    <a class="button" asp-action="Criar">Nova categoria</a>
+</div>
+@if (TempData["Erro"] is string erro)
+{
+    <p class="error" role="alert">@erro</p>
+}
+@if (Model.Count == 0)
+{
+    <p>Nenhuma categoria cadastrada.</p>
+}
+else
+{
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Nome</th><th>Descrição</th><th>Cadastro</th><th>Ações</th></tr></thead>
+            <tbody>
+                @foreach (var categoria in Model.OrderBy(c => c.Nome).ThenBy(c => c.Id))
+                {
+                    <tr>
+                        <th scope="row">@categoria.Nome</th>
+                        <td>@categoria.Descricao</td>
+                        <td>@categoria.DataCadastro.ToString("dd/MM/yyyy")</td>
+                        <td class="actions">
+                            <a asp-action="Editar" asp-route-id="@categoria.Id">Editar</a>
+                            <a asp-action="Excluir" asp-route-id="@categoria.Id">Excluir</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

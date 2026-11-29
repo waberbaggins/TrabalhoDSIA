@@ -1,0 +1,12 @@
+@model Categoria
+@{
+    ViewData["Title"] = "Excluir categoria";
+}
+<h1>Excluir categoria</h1>
+<p>Deseja excluir a categoria <strong>@Model.Nome</strong>?</p>
+<form asp-action="Excluir" asp-route-id="@Model.Id" method="post">
+    <div class="actions">
+        <button class="danger" type="submit">Confirmar exclusão</button>
+        <a asp-action="Index">Cancelar</a>
+    </div>
+</form>

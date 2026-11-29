@@ -1,0 +1,12 @@
+@model Eletrodomestico
+@{
+    ViewData["Title"] = "Excluir eletrodoméstico";
+}
+<h1>Excluir eletrodoméstico</h1>
+<p>Deseja excluir o eletrodoméstico <strong>@Model.Modelo</strong>?</p>
+<form asp-action="Excluir" asp-route-id="@Model.Id" method="post">
+    <div class="actions">
+        <button class="danger" type="submit">Confirmar exclusão</button>
+        <a asp-action="Index">Cancelar</a>
+    </div>
+</form>
